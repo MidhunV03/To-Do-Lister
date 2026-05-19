@@ -1,0 +1,72 @@
+{
+  "tasks": [
+    {
+      "Title": "New id gello",
+      "Desc": "New id hey",
+      "isCompleted": false,
+      "isdeleted": false,
+      "userid": "Oe660oAUT-c",
+      "id": "ri1BQNJ-99A",
+      "startdate": "2026-05-19",
+      "duedate": "2026-05-21",
+      "priority": "Low"
+    },
+    {
+      "Title": "deleted btn",
+      "Desc": "fun\n",
+      "isCompleted": false,
+      "isdeleted": true,
+      "userid": "Oe660oAUT-c",
+      "id": "z4YU3VcqBA0"
+    },
+    {
+      "Title": "dsa",
+      "Desc": "das",
+      "isCompleted": false,
+      "isdeleted": true,
+      "userid": "Oe660oAUT-c",
+      "id": "3F7GXdkJaMI"
+    },
+    {
+      "Title": "",
+      "Desc": "",
+      "isCompleted": false,
+      "isdeleted": true,
+      "userid": "Oe660oAUT-c",
+      "id": "S6dEJMUM6Xw"
+    },
+    {
+      "Title": "New priority",
+      "Desc": "something",
+      "isCompleted": true,
+      "isdeleted": false,
+      "startdate": "2026-05-19",
+      "priority": "High",
+      "userid": "Oe660oAUT-c",
+      "id": "8ULfGO-lw8w"
+    },
+    {
+      "Title": "overdue",
+      "Desc": "overdue",
+      "isCompleted": false,
+      "isdeleted": false,
+      "startdate": "2026-05-13",
+      "priority": "High",
+      "userid": "Oe660oAUT-c",
+      "id": "ZAhUKRCdlpg",
+      "duedate": "2026-05-16"
+    }
+  ],
+  "users": [
+    {
+      "name": "Midhun V",
+      "email": "midhun1@gmail.com",
+      "password": "Midhun@123",
+      "dob": "2004-09-03",
+      "gender": "Male",
+      "address": "New RS PURAM NEAR SUKRAPEET",
+      "id": "Oe660oAUT-c"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
