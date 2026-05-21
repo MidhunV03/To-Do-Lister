@@ -751,7 +751,6 @@ function lowpriorityrenderTasks(data)
 
 document.getElementById('lowprioritytaskbtn')
 .addEventListener('click', async function () {
-
     try
     {
         const response = await fetch(
@@ -767,3 +766,9 @@ document.getElementById('lowprioritytaskbtn')
         console.log(error);
     }
 });
+
+document.getElementById("logout").addEventListener('click',function()
+{
+    localStorage.clear();
+    window.location.href = 'Home.html';
+})
