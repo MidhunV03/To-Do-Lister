@@ -11,7 +11,8 @@ $('#dark-toggle').on('click',function(){
 
 const API = "http://localhost:3000/tasks";
 const parent_div = document.getElementById('parent-div');
-const currentUserID = localStorage.getItem("Userid");
+const currentUser = JSON.parse(localStorage.getItem("Userdetail"))
+const currentUserID = currentUser.Userid;
 
 document.getElementById("saveTask").addEventListener('click', async function () {
 
@@ -216,12 +217,10 @@ function pendingrenderTasks(data)
         div.classList.add("mb-3","p-3","border","rounded");
         div.innerHTML = `
     <div class="d-flex justify-content-between align-items-start">
-
         <div>
             <h3>${element.Title}</h3>
             <h5>${element.Desc}</h5>
         </div>
-
         <select class="form-select w-auto" id="selectopt" onchange = "changeStatus('${element.id}', this.value)">
             <option value="false" ${element.isCompleted ? "" : "selected"}>
                 Pending
@@ -231,7 +230,6 @@ function pendingrenderTasks(data)
                 Completed
             </option>
         </select>
-
     </div>
 
     <div class="mt-3">
@@ -249,7 +247,6 @@ function pendingrenderTasks(data)
             data-bs-target="#updateTaskModal">
             Update
         </button>
-
         <button 
             onclick="deletetask('${element.id}')"
             class="btn btn-danger">
@@ -304,16 +301,12 @@ function deletedrenderTasks(data)
         div.classList.add("mb-3","p-3","border","rounded");
         div.innerHTML = `
     <div class="d-flex justify-content-between align-items-start">
-
         <div>
             <h3>${element.Title}</h3>
             <h5>${element.Desc}</h5>
         </div>
-
     </div>
-
     <div class="mt-3">
-
         <button 
             onclick="restoretask('${element.id}')"
             class="btn btn-danger">
@@ -388,9 +381,9 @@ document.getElementById("updateTask").addEventListener('click',async function(){
         })
         fetchTask();
     }
-    catch
+    catch(error)
     {
-
+        toastr.error(error)
     }
 })
 
@@ -410,7 +403,7 @@ async function changeStatus(id,value)
     }
     catch(error)
     {
-        console.log(error);
+        toastr.error(error)
     }    
 }
 function completedrenderTasks(data)
@@ -429,24 +422,19 @@ function completedrenderTasks(data)
         );
         div.innerHTML = `
     <div class="d-flex justify-content-between align-items-start">
-
         <div>
             <h3>${element.Title}</h3>
             <h5>${element.Desc}</h5>
         </div>
-
         <select class="form-select w-auto" id="selectopt" onchange = "changeStatus('${element.id}', this.value)">
             <option value="false" ${element.isCompleted ? "" : "selected"}>
                 Pending
             </option>
-
             <option value="true" ${element.isCompleted ? "selected" : ""}>
                 Completed
             </option>
         </select>
-
     </div>
-
     <div class="mt-3">
         <button 
             onclick="openUpdateModal(
@@ -508,16 +496,9 @@ function overduerenderTasks(data)
 
         div.innerHTML = `
         <div class="d-flex justify-content-between align-items-start">
-
             <div>
-                <h3 class="fw-bold mb-2">
-                    ${element.Title}
-                </h3>
-
-                <p class="mb-2">
-                    ${element.Desc}
-                </p>
-
+                <h3 class="fw-bold mb-2">${element.Title}</h3>
+                <p class="mb-2">${element.Desc}</p>
                 <p class="mb-1">
                     <strong>Start Date :</strong>
                     ${element.startdate}
@@ -527,10 +508,8 @@ function overduerenderTasks(data)
                     <strong>Due Date :</strong>
                     ${element.duedate}
                 </p>
-
                 <p class="mb-2">
                     <strong>Priority :</strong>
-
                     ${
                         element.priority === "High"
                         ?
@@ -544,25 +523,20 @@ function overduerenderTasks(data)
                     }
                 </p>
             </div>
-
             <select 
                 class="form-select w-auto"
                 onchange="changeStatus('${element.id}', this.value)">
-
                 <option 
                     value="false"
                     ${element.isCompleted ? "" : "selected"}>
                     Pending
                 </option>
-
                 <option 
                     value="true"
                     ${element.isCompleted ? "selected" : ""}>
                     Completed
                 </option>
-
             </select>
-
         </div>
 
         <div class="mt-3">
@@ -656,11 +630,9 @@ function highpriorityrenderTasks(data)
                 class="form-select w-auto"
                 onchange="changeStatus('${element.id}', this.value)">
 
-                <option value="false"
-                    ${element.isCompleted ? "" : "selected"}>
+                <option value="false" ${element.isCompleted ? "" : "selected"}>
                     Pending
                 </option>
-
                 <option value="true"
                     ${element.isCompleted ? "selected" : ""}>
                     Completed
@@ -767,8 +739,14 @@ document.getElementById('lowprioritytaskbtn')
     }
 });
 
-document.getElementById("logout").addEventListener('click',function()
-{
-    localStorage.clear();
-    window.location.href = 'Home.html';
-})
+const userNametag = document.getElementById("username");
+
+window.onload = function(){
+    const atag = document.createElement('a');
+    atag.classList.add("nav-link");
+    atag.style.cursor = "pointer";
+    atag.href = "userProfile.html"
+    atag.innerHTML = 
+    `HI,<strong> ${currentUser.Name}</strong>`
+    userNametag.appendChild(atag)
+}

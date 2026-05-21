@@ -45,16 +45,20 @@ async function validate(e)
 
     const response = await fetch(API);
     const user = await response.json();
-    // console.log(user);
+    console.log(user);
     let validuser = false;
 
      user.forEach(element =>{
         if(element.email == loginemail.val() && element.password == loginpassword.val())
         {
+            const userDetails = {
+                Userid : element.id,
+                Name : element.name
+            }
             validuser = true;
             localStorage.setItem(
-                "Userid",
-                element.id
+                "Userdetail",
+                JSON.stringify(userDetails)
             );
         }
     });
@@ -70,9 +74,9 @@ async function validate(e)
     {
         toastr.error("Invalid Email or Password", "Login Failed");
     }
-    // console.log(user[0].name)
+    console.log(user[0].name)
 
-    // toastr.success("lOG IN   Successful");
+    // toastr.success("lOG IN   Successful");   
 }
 
 toastr.options = {
